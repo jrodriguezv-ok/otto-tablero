@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#000000">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proyecto Otto: avances</title>
 <link rel="icon" type="image/svg+xml" href="logo.svg">
@@ -14,8 +15,7 @@
    PICTURE: la ficha misma; en cada una manda un número o un esquema grande.
    COLOUR AND TYPE: minimalista. Blanco y tinta; un solo acento, rojo carne, reservado a la plata y los porcentajes. Un color por socio, solo en roles. Big Shoulders Display + Public Sans.
    LAYOUT: barra de fichas arriba, una ficha por pantalla, comentarios al pie de cada una. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#14171a);--soft:light-dark(#f3f4f5,#1c2025);--ink:light-dark(#1d2126,#e8eaed);--muted:light-dark(#5d6670,#9aa3ad);--line:light-dark(#d9dde1,#2f353c);--meat:light-dark(#9b1d2a,#e86a76);--meat-soft:light-dark(#f6e3e5,#3a1d21);--cold:light-dark(#1f5f8b,#6fb3e0);--cold-soft:light-dark(#e2eef6,#17303f);--warn:light-dark(#8a4e00,#e5a34a);--warn-soft:light-dark(#fbefdc,#3a2b14);--juan:light-dark(#1f5f8b,#6fb3e0);--matias:light-dark(#2c7a4b,#63c08a);--pablo:light-dark(#7a4ea3,#b592d8)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#000;--soft:#15130f;--ink:#fff6e3;--muted:#a99f8d;--line:#322d25;--meat:#e5505b;--meat-soft:#33121a;--cold:#6fb3e0;--cold-soft:#12283a;--warn:#e5a34a;--warn-soft:#33260f;--juan:#6fb3e0;--matias:#63c08a;--pablo:#b592d8}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;display:flex;flex-direction:column;height:100dvh}
@@ -56,17 +56,15 @@ summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:p
 details ul{margin:0 0 8px;padding-left:20px}li{margin-bottom:4px}
 /* roles */
 .legend{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;color:#fff;font-weight:700;font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;color:#111;font-weight:700;font-size:14px}
 .j{background:var(--juan)}.m{background:var(--matias)}.pb{background:var(--pablo)}
-:root[data-theme=dark] .chip,:root[data-theme=dark] .pick[aria-pressed=true]{color:#111}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip,:root:not([data-theme=light]) .pick[aria-pressed=true]{color:#111}}
 .chip b{font-family:"Big Shoulders Display",sans-serif;font-size:20px}
 .tog{font-size:13px;display:inline-flex;gap:6px;align-items:center;min-height:44px}
 .tog input{width:20px;height:20px}
 .role{display:flex;align-items:center;gap:8px;padding:3px 0;border-bottom:1px solid var(--line)}
 .role span{flex:1;font-weight:600;font-size:15px}
 .pick{width:44px;height:34px;min-height:34px;border-radius:4px;border:1px solid var(--c);color:var(--c);font-weight:800}
-.pick[aria-pressed=true]{background:var(--c);color:#fff}
+.pick[aria-pressed=true]{background:var(--c);color:#111}
 .pct{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
 .pct label{display:grid;gap:4px;font-weight:700;font-size:14px;color:var(--c)}
 .pct .box{display:flex;align-items:baseline;border-bottom:2px solid var(--c);padding:2px 0}
@@ -78,7 +76,7 @@ details ul{margin:0 0 8px;padding-left:20px}li{margin-bottom:4px}
 .com input{flex:1;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);min-height:44px}
 .com form button{background:var(--ink);color:var(--bg);border-radius:4px;padding:0 14px;font-weight:700}
 .msg{display:flex;gap:8px;align-items:flex-start;font-size:15px}
-.msg b{flex:none;font-size:12px;padding:2px 8px;border-radius:99px;color:#fff;margin-top:2px}
+.msg b{flex:none;font-size:12px;padding:2px 8px;border-radius:99px;color:#111;margin-top:2px}
 .msg p{flex:1;overflow-wrap:anywhere}
 .msg button{min-height:28px;color:var(--muted);font-size:13px;text-decoration:underline}
 .foot{flex:none;display:flex;justify-content:space-between;align-items:center;padding:6px max(4vw,14px);border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
