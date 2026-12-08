@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proyecto Otto: avances</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="claude:search" content="Tablero de Proyecto Otto, una carnicería premium en la Ciudad de Buenos Aires. Empieza con un local y deja la planta para más adelante. Se recorre como diapositivas: la idea, el reparto de roles entre socios con colores, el local, la plata, cómo no quedar al límite, la sociedad y lo que falta saber. Los socios asignan roles y porcentajes tocando botones, dejan comentarios en cada diapositiva y mandan el resumen por WhatsApp. Pensado para el teléfono.">
+<meta name="claude:search" content="Tablero de Proyecto Otto, una carnicería premium en la Ciudad de Buenos Aires. Empieza con un local y deja la planta para más adelante. Se recorre como diapositivas: la idea, las etapas con opciones para elegir, el reparto de roles entre socios con colores, el local, la plata, cómo no quedar al límite, la sociedad y lo que falta saber. Los socios asignan roles y porcentajes tocando botones, dejan comentarios en cada diapositiva y mandan el resumen por WhatsApp. Pensado para el teléfono.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Public+Sans:wght@400;600;700&display=swap">
 <style>
 /* VOICE: dos socios mirando el negocio en el teléfono; poco texto, números grandes.
@@ -82,7 +82,14 @@ details ul{margin:0 0 8px;padding-left:20px}li{margin-bottom:4px}
 .foot{flex:none;display:flex;justify-content:space-between;align-items:center;padding:6px max(4vw,14px);border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .foot button{padding:0 14px;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:4px}
 .foot button:disabled{opacity:.35}
-.card,.role>span,details li,.sum,.flow div{cursor:pointer}
+.stage>summary{gap:10px;font-family:"Big Shoulders Display",sans-serif;font-size:22px;text-transform:uppercase}
+.stage>summary i{font-style:normal;font-family:"Public Sans",sans-serif;font-size:13px;font-weight:600;color:var(--muted);text-transform:none;margin-left:auto}
+.dec{padding:6px 0 12px}.dec>b{display:block;font-size:15px;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{border:1px solid var(--line);border-radius:4px;padding:6px 10px;text-align:left;display:grid;gap:1px;flex:1 1 140px;min-height:48px}
+.opt b{font-size:14px}.opt small{font-size:12px;color:var(--muted)}
+.opt[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.opt[aria-pressed=true] small{color:var(--bg);opacity:.75}
+.card,.role>span,details li,.sum,.flow div,.dec>b{cursor:pointer}
 .sel{outline:2px solid var(--meat);outline-offset:4px;border-radius:2px}
 .refline{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}.refline b{color:var(--meat);overflow-wrap:anywhere}.refline button{min-height:28px;text-decoration:underline;font-size:13px}
 .msg em{display:block;font-style:normal;font-size:12px;color:var(--meat)}
@@ -111,6 +118,12 @@ details ul{margin:0 0 8px;padding-left:20px}li{margin-bottom:4px}
     <div class="card"><small>Para qué</small><span class="num c">Vivir de esto</span><p>Y escalarlo. Por eso, nada al límite: con reserva y de a pasos.</p></div>
   </div>
   <p class="lab">Estado: investigando y diseñando. Actualizado el 8 de diciembre de 2026.</p>
+</section>
+
+<section class="slide" id="etapas" data-t="Etapas">
+  <h2>Qué elegimos en cada etapa</h2>
+  <p class="sum" id="opSum">Tocá una opción por pregunta. Nada es definitivo: se puede cambiar.</p>
+  <div id="opList"></div>
 </section>
 
 <section class="slide" id="roles" data-t="Roles">
@@ -188,6 +201,20 @@ details ul{margin:0 0 8px;padding-left:20px}li{margin-bottom:4px}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const P=[{k:'juan',n:'Juan',l:'J',c:'var(--juan)'},{k:'matias',n:'Matías',l:'M',c:'var(--matias)'},{k:'pablo',n:'Pablo',l:'P',c:'var(--pablo)'}];
 const ROLES=[['vision','Visión y marca'],['numeros','Números y sistemas'],['operacion','Manejar el día a día'],['local','Buscar local y negociar alquiler'],['proveedores','Proveedores de carne'],['oficio','El oficio: cortes y calidad'],['tramites','Habilitaciones y trámites'],['admin','Administrador legal'],['capital','Poner capital'],['redes','Comunicación y redes'],['personal','Contratar personal']];
+const ETAPAS=[
+ {k:'e1',n:'Etapa 1',d:'Un local',q:[
+  ['zona','¿Dónde?',[['palermo','Palermo','Más público, más alquiler'],['recoleta','Recoleta','Público fiel, mayor edad'],['otro','Otro barrio','Menos alquiler, menos vidriera']]],
+  ['tam','¿Qué tamaño?',[['chico','Chico, solo venta','Menos alquiler y obra'],['medio','Con sala de envasado','Más obra, deja crecer']]],
+  ['carne','¿Cómo llega la carne?',[['envasada','Ya envasada','Menos obra y riesgo, menos margen'],['propia','La envasamos nosotros','Más margen, más obra y oficio']]],
+  ['corte','¿Quién corta?',[['carnicero','Carnicero en el local','Trae el oficio, es un sueldo fijo'],['sin','Sin carnicero','Menos sueldo, todo llega cortado']]],
+  ['venta','¿Cómo vendemos?',[['local','Solo mostrador','Simple'],['pedidos','Mostrador y pedidos','Más ventas, hay que repartir']]]]},
+ {k:'e2',n:'Etapa 2',d:'Crecer',q:[
+  ['sumar','¿Qué sumamos primero?',[['local2','Segundo local','Otra obra y otro alquiler'],['online','Online y envíos','Poca inversión'],['resto','Restaurantes','Volumen, pagan a plazo']]],
+  ['cuando','¿Cuándo damos el paso?',[['paga','Cuando el local se paga solo','Sin fecha, con prueba'],['reserva','Con 6 meses de reserva','Más lento, más seguro'],['anio','Al año, sí o sí','Rápido, más riesgo']]]]},
+ {k:'e3',n:'Etapa 3',d:'Planta',q:[
+  ['donde','¿Dónde va la planta?',[['pegada','Junto a un local','Sin traslados, alquiler caro'],['aparte','En un barrio más barato','Menos alquiler, traslado en frío']]],
+  ['quien','¿A quién le vende?',[['propios','Solo a nuestros locales','Simple'],['otros','También a otros comercios','Más volumen, más trámites']]],
+  ['alcance','¿Hasta dónde?',[['caba','Solo la Ciudad','Una sola habilitación'],['pais','Todo el país','Hace falta SENASA']]]]}];
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let state=ls.get('otto-estado',{roles:{},pct:{},pablo:false}), comments=ls.get('otto-com',[]), who=ls.get('otto-who',''), db=null, shared=false;
 const deck=$('#deck'), slides=$$('.slide');
@@ -211,6 +238,8 @@ $$('.who button').forEach(b=>b.onclick=()=>{who=b.dataset.who;ls.set('otto-who',
 /* roles y porcentajes */
 $('#roleList').append(...ROLES.map(([id,name])=>{const r=document.createElement('div');r.className='role';const s=document.createElement('span');s.textContent=name;r.append(s,...P.map(p=>{const b=document.createElement('button');b.className='pick';b.style.setProperty('--c',p.c);b.textContent=p.l;b.dataset.r=id;b.dataset.p=p.k;b.setAttribute('aria-label',name+': '+p.n);b.onclick=()=>{const a=new Set(state.roles[id]||[]);a.has(p.k)?a.delete(p.k):a.add(p.k);state.roles={...state.roles,[id]:[...a]};save()};return b}));return r}));
 $('#pct').append(...P.map(p=>{const l=document.createElement('label');l.style.setProperty('--c',p.c);l.dataset.p=p.k;l.append(p.n);const box=document.createElement('span');box.className='box';const i=document.createElement('input');i.type='number';i.min=0;i.max=100;i.inputMode='numeric';i.placeholder='–';i.dataset.p=p.k;i.onchange=()=>{const v=i.value===''?null:Math.max(0,Math.min(100,+i.value));state.pct={...state.pct,[p.k]:v};save()};const b=document.createElement('b');b.textContent='%';box.append(i,b);l.append(box);return l}));
+const NQ=ETAPAS.reduce((n,e)=>n+e.q.length,0);
+$('#opList').append(...ETAPAS.map((e,i)=>{const d=document.createElement('details');d.className='stage';d.open=i===0;const s=document.createElement('summary');const c=document.createElement('i');c.dataset.count=e.k;s.append(e.n+' · '+e.d,c);d.append(s,...e.q.map(([id,q,os])=>{const w=document.createElement('div');w.className='dec';const b=document.createElement('b');b.textContent=q;const o=document.createElement('div');o.className='opts';o.append(...os.map(([ok,name,note])=>{const bt=document.createElement('button');bt.className='opt';bt.dataset.q=id;bt.dataset.o=ok;const nb=document.createElement('b');nb.textContent=name;const sm=document.createElement('small');sm.textContent=note;bt.append(nb,sm);bt.onclick=()=>{const op={...(state.op||{})};if(op[id]===ok)op[id]=null;else op[id]=ok;state.op=op;save()};return bt}));w.append(b,o);return w}));return d}));
 $('#pabloOn').onchange=e=>{state.pablo=e.target.checked;save()};
 function paint(){
   const on=!!state.pablo;$('#pabloOn').checked=on;$('#chipP').hidden=!on;
@@ -220,6 +249,9 @@ function paint(){
   ROLES.forEach(([id])=>{const a=(state.roles?.[id]||[]).filter(k=>on||k!=='pablo');a.forEach(k=>n[k]++);if(!a.length)free++;$$('.pick[data-r='+id+']').forEach(b=>b.setAttribute('aria-pressed',a.includes(b.dataset.p)))});
   $('#cj').textContent=n.juan;$('#cm').textContent=n.matias;$('#cp').textContent=n.pablo;
   $('#roleSum').textContent=free===ROLES.length?'Todavía sin definir.':free?'Quedan '+free+' de '+ROLES.length+' tareas sin responsable.':'Todas las tareas tienen responsable.';
+  const op=state.op||{};let done=0;
+  ETAPAS.forEach(e=>{let n=0;e.q.forEach(([id])=>{if(op[id]){n++;done++}$$('.opt[data-q='+id+']').forEach(b=>b.setAttribute('aria-pressed',op[id]===b.dataset.o))});$('[data-count='+e.k+']').textContent=n+' de '+e.q.length});
+  $('#opSum').textContent=done?'Elegidas '+done+' de '+NQ+'. Nada es definitivo: se puede cambiar.':'Tocá una opción por pregunta. Nada es definitivo: se puede cambiar.';
   let tot=0,any=false;P.forEach(p=>{const v=state.pct?.[p.k];const i=$('#pct input[data-p='+p.k+']');if(document.activeElement!==i)i.value=v??'';if(v!=null&&(on||p.k!=='pablo')){tot+=v;any=true}});
   $('#pctSum').textContent=!any?'Sin definir.':tot===100?'Suma 100%. Cierra.':tot<100?'Suma '+tot+'%. Falta repartir '+(100-tot)+'%.':'Suma '+tot+'%. Se pasa por '+(tot-100)+'%.';
 }
@@ -243,7 +275,7 @@ function setRef(s,el){
 }
 deck.addEventListener('click',e=>{
   if(e.target.closest('button,input,a,summary,label,.com'))return;
-  const el=e.target.closest('.card,.role>span,details li,.sum,.flow div');if(!el)return;
+  const el=e.target.closest('.card,.role>span,details li,.sum,.flow div,.dec>b');if(!el)return;
   const s=el.closest('.slide');el.classList.contains('sel')?setRef(s,null):setRef(s,el);
 });
 function addLocal(m){comments=[...comments,{...m,id:'l'+m.ts}];ls.set('otto-com',comments);paintCom()}
@@ -255,6 +287,8 @@ function resumen(){
   ROLES.forEach(([id,name])=>{const a=(state.roles?.[id]||[]).filter(k=>on||k!=='pablo');L.push('- '+name+': '+(a.length?a.map(nm).join(' y '):'sin definir'))});
   const pc=P.filter(p=>(on||p.k!=='pablo')&&state.pct?.[p.k]!=null).map(p=>p.n+' '+state.pct[p.k]+'%');
   L.push('','SOCIEDAD',pc.length?pc.join(' · '):'sin definir',on?'Pablo participa':'Pablo no participa (por ahora)');
+  const op=state.op||{};
+  ETAPAS.forEach(e=>{L.push('',(e.n+': '+e.d).toUpperCase());e.q.forEach(([id,q,os])=>{const o=os.find(o=>o[0]===op[id]);L.push('- '+q+' '+(o?o[1]:'sin definir'))})});
   const cs=[...comments].sort((a,b)=>a.ts-b.ts);
   if(cs.length){L.push('','COMENTARIOS');cs.forEach(m=>{const s=slides.find(s=>s.id===m.s);L.push('- ['+(s?s.dataset.t:m.s)+'] '+(P.find(p=>p.k===m.q)?.n||'?')+(m.r?' (sobre «'+m.r+'»)':'')+': '+String(m.t??''))})}
   return L.join(String.fromCharCode(10));
@@ -268,7 +302,7 @@ async function connect(){
   const t=setTimeout(status,10000);
   try{db=await window.claude?.use?.('db')??null}catch(e){db=null}
   if(!db){clearTimeout(t);status();return}
-  db.doc('otto/estado').onSnapshot(s=>{clearTimeout(t);shared=true;status();if(s.exists&&!s.metadata.hasPendingWrites){const d=s.data();state={roles:d.roles||{},pct:d.pct||{},pablo:!!d.pablo};paint()}},e=>{clearTimeout(t);lost()});
+  db.doc('otto/estado').onSnapshot(s=>{clearTimeout(t);shared=true;status();if(s.exists&&!s.metadata.hasPendingWrites){const d=s.data();state={roles:d.roles||{},pct:d.pct||{},pablo:!!d.pablo,op:d.op||{}};paint()}},e=>{clearTimeout(t);lost()});
   db.collection('comentarios').onSnapshot(q=>{const local=comments.filter(c=>String(c.id).startsWith('l'));comments=[...q.docs.map(d=>({...d.data(),id:d.id})),...local];paintCom()},()=>{});
 }
 paintWho();paint();paintCom();fromHash();mark();connect();
