@@ -111,6 +111,12 @@ details ul{margin:0 0 8px;padding-left:20px}li{margin-bottom:4px}
 .msg em{display:block;font-style:normal;font-size:12px;color:var(--meat)}
 .mid{display:grid;justify-items:center;gap:2px;font-size:12px}
 #send{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:4px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;text-decoration:none}
+.bal{display:grid;grid-template-columns:minmax(0,1fr) 22px 96px;gap:8px;align-items:center;font-size:14px;font-weight:600;padding:5px 0;border-bottom:1px solid var(--line)}
+.bal b{text-align:right;font-family:"Big Shoulders Display",sans-serif;font-size:18px}
+.bal i{height:12px;position:relative;border-left:1px solid transparent;background:linear-gradient(var(--muted),var(--muted)) center/1px 100% no-repeat}
+.bal i::after{content:"";position:absolute;top:1px;bottom:1px;width:calc(var(--n)*16.6%)}
+.bal.neg b{color:var(--meat)}.bal.neg i::after{right:50%;background:var(--meat)}
+.bal.pos i::after{left:50%;background:var(--ink)}
 @media(prefers-reduced-motion:no-preference){.deck{scroll-behavior:smooth}}
 </style>
 </head>
@@ -134,6 +140,33 @@ details ul{margin:0 0 8px;padding-left:20px}li{margin-bottom:4px}
     <div class="card"><small>Para qué</small><span class="num c">Vivir de esto</span><p>Y escalarlo. Por eso, nada al límite: con reserva y de a pasos.</p></div>
   </div>
   <p class="lab">Estado: investigando y diseñando. Actualizado el 8 de diciembre de 2026.</p>
+</section>
+
+<section class="slide" id="momento" data-t="El momento">
+  <h2>Abrir hoy, no. Preparar y negociar, sí.</h2>
+  <p class="sum">En la Ciudad hay más locales vacíos y se come menos carne. Mal momento para abrir, buen momento para negociar un alquiler.</p>
+  <div class="row">
+    <div class="card"><small>Locales vacíos en avenidas</small><span class="num">+34,9%</span><p>336 locales, contra un año atrás.</p></div>
+    <div class="card"><small>Carne vacuna por persona</small><span class="num">-11,2%</span><p>44,5 kg al año: el más bajo de la historia.</p></div>
+    <div class="card"><small>Precio de la carne, en un año</small><span class="num">+44,5%</span><p>con una inflación de 33%.</p></div>
+    <div class="card"><small>Ventas de comercios en 2026</small><span class="num">-1,9%</span><p>Por internet: +7,5%.</p></div>
+  </div>
+  <p class="lab">El balance, de -3 a +3 <span class="t op">lectura propia</span></p>
+  <div>
+    <div class="bal neg" style="--n:3"><span>Se come menos carne</span><b>-3</b><i></i></div>
+    <div class="bal neg" style="--n:2"><span>La carne sube más que la inflación</span><b>-2</b><i></i></div>
+    <div class="bal neg" style="--n:2"><span>Los comercios venden menos</span><b>-2</b><i></i></div>
+    <div class="bal neg" style="--n:1"><span>Los alquileres pedidos no bajan</span><b>-1</b><i></i></div>
+    <div class="bal neg" style="--n:1"><span>Ya hay competencia premium</span><b>-1</b><i></i></div>
+    <div class="bal pos" style="--n:1"><span>El sueldo dejó de perder</span><b>+1</b><i></i></div>
+    <div class="bal pos" style="--n:2"><span>Más locales para elegir y negociar</span><b>+2</b><i></i></div>
+    <div class="bal pos" style="--n:2"><span>La venta por internet crece</span><b>+2</b><i></i></div>
+    <div class="bal pos" style="--n:2"><span>No hay apuro: estamos diseñando</span><b>+2</b><i></i></div>
+  </div>
+  <p class="sum">En contra, 9. A favor, 7. La foto se repite en marzo o abril de 2027.</p>
+  <details><summary>Por qué cierran tantos locales</summary><ul><li><b>Menos consumo:</b> alimentos y bebidas fue el rubro que más cayó en noviembre.</li><li><b>Costos fijos altos:</b> alquiler y gastos que no se pueden pasar al precio.</li><li><b>Venta por internet:</b> crece mientras el mostrador cae.</li><li><b>La avenida más golpeada:</b> Cabildo, de 10 a 35 locales vacíos en un año.</li></ul></details>
+  <details><summary>Lo que falta saber</summary><ul><li>Cómo le va a la carne premium en Palermo y Recoleta. Es el dato que decide.</li><li>El alquiler que se cierra de verdad, no el que se pide.</li><li>Qué se consigue hoy: meses sin pagar, contrato largo, salida sin multa.</li></ul></details>
+  <p class="lab">Fuentes: Cámara Argentina de Comercio, estadística de la Ciudad, CAME y CICCRA. Datos de septiembre a noviembre de 2026.</p>
 </section>
 
 <section class="slide" id="etapas" data-t="Etapas">
